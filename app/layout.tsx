@@ -13,6 +13,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
 
 // Global font configuration
 const geistSans = Geist({
@@ -38,8 +40,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             lang="en"
             className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
         >
-            <body className="min-h-full flex flex-col">
+            <body className="min-h-screen flex flex-col">
+                {/* Website navigation */}
+                <Navbar />
+                
                 {children}
+                
+                {/* Website footer */}
+                <Footer />
             </body>
         </html>
     );
