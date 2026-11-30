@@ -1,11 +1,7 @@
-import  LoginForm from "@/components/LoginForm";
+import AuthPanel from "@/components/AuthPanel";
 
 const login = () => {
-  return (
-    <main>
-      <LoginForm />
-    </main>
-  )
+  return <AuthPanel />
 }
 
 export default login
