@@ -4,6 +4,7 @@ import { SignUpInput, signUpSchema } from "@/schemas/signUp";
 import { supabase } from "@/lib/supabase";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 
 const labelClass = "text-lg";
 const fieldClass = "w-full rounded-lg border border-slate-300 px-4 py-2 text-slate-900 focus:border-blue-500 focus:outline-none";
@@ -12,6 +13,7 @@ const errorClass = "text-red-900";
 const SignUpForm = () => {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
+  const router = useRouter();
 
   const {
     register,
@@ -32,7 +34,14 @@ const SignUpForm = () => {
     setError(null);
     setNotice("");
     try {
-
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      if (error) {
+        setError(error.message);
+      } else if (!data.session) {
+        setNotice("Check your email to confirm your account.");
+      } else {
+        router.push("/");
+      }
     } catch {
       setError("Could not reach the server. Check your connection and try again");
     }
@@ -59,7 +68,7 @@ const SignUpForm = () => {
         </div>
         {error && <p className={errorClass}>{error}</p>}
         {notice && <p>{notice}</p>}
-        <button type="submit" className="w-full rounded-lg bg-red-400 px-4 py-2 font-semibold text-white" disabled={isSubmitting}>
+        <button type="submit" className="w-full rounded-lg bg-red-600 px-4 py-2 font-semibold text-white" disabled={isSubmitting}>
           Sign Up
         </button>
       </div>
