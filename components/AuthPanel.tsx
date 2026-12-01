@@ -1,3 +1,11 @@
+/*
+ * Name: Edwin Guo
+ * Date: November 30, 2026
+ * Description
+ *  The AuthPanel displays the Login and SignUp forms card based on 
+ *  the current state of whether they're trying to sign up or log in.
+ *  Includes a button to switch between the two options
+ */
 "use client";
 
 import { useState } from "react";
@@ -5,8 +13,9 @@ import LoginForm  from "@/components/LoginForm";
 import SignUpForm from "@/components/SignUpForm";
 
 const AuthPanel = () => {
+  // Used to manage whether the user is signing in or signing up and know what to display
   const [isSignIn, setIsSignIn] = useState(true);
-
+  // Changes the isSignIn when ran
   const handleSwap = () => {
     setIsSignIn(!isSignIn);
   }
@@ -25,4 +34,4 @@ const AuthPanel = () => {
   )
 }
 
-export default AuthPanel
+export default AuthPanel;

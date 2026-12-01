@@ -1,3 +1,10 @@
+/**
+ * Name: Edwin Guo
+ * Date: November 30, 2026
+ * Description:
+ *  Schema used for the log in form
+ *  Takes in a email and password, ensures input of both
+ */
 import z from "zod";
 
 export const loginSchema = z.object({

@@ -1,3 +1,12 @@
+/**
+ * Name: Edwin Guo
+ * Date: November 30, 2026
+ * Description:
+ *  Schema used for the sign up form
+ *  Takes in a email, password, and confirm password.
+ *  Ensures that there is valid input data for all 3.
+ *  Also checks to make sure the password and confirmPassword match
+ */
 import z from "zod";
 
 export const signUpSchema = z.object({
