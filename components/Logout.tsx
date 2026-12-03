@@ -1,27 +1,20 @@
 "use client";
 import Link from "next/link";
-import {useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
-import { Session } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
+import { useContext } from "react";
+import { AuthContext }  from "./AuthProvider";
 
 
 const Logout = () => {
-  const [session, setSession] = useState<Session | null>(null);
+  const { session } = useContext(AuthContext);
   const router = useRouter();
-
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession);
-    });
-
-    return () => data.subscription.unsubscribe();
-  }, []);
 
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
     if (error) {
       console.error(error.message);
+      return;
     }
     router.push("/");
   }
