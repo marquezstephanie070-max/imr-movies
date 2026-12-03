@@ -3,6 +3,7 @@
 import {useState, useEffect} from "react";
 import {Movie} from "@/data/movies";
 import MovieList from "@/components/movielist";
+import MovieForm from "@/components/MovieForm";
 
 const MovieBoard = () => {
     const [movies, setMovies] = useState<Movie[]>([]);
@@ -29,12 +30,18 @@ const MovieBoard = () => {
         loadMovies();
     }, []);
 
+    const handleAdded = (movie: Movie) => {
+        setMovies([...movies, movie]);
+    };
+
     return (
-        <MovieList
-        movies = {movies}
-        loading = {loading}
-        error = {error}
-        />
+        <div>
+            <MovieForm onAdded = {handleAdded}/>
+            <MovieList
+            movies = {movies}
+            loading = {loading}
+            error = {error}/>
+        </div>
     );
 };
 
