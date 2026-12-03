@@ -1,3 +1,11 @@
+/*
+ * Name: Edwin Guo
+ * Date: November 30, 2026
+ * Description
+ *  Keeps track of whether the user is logged in
+ *  sharing the information with the rest of the site.
+ *  Getting the current session from supabase.
+ */
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
 import { Session } from "@supabase/supabase-js";
