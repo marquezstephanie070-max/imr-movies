@@ -24,6 +24,7 @@ type MovieListProps = {
     loading?: boolean;
     error?: string | null;
     onEdit?: (movie: Movie) => void;
+    onDelete?: (id: number) => void;
 };
 
 // Temporary movie records
@@ -59,6 +60,7 @@ export default function MovieList({
     loading = false,
     error = null,
     onEdit,
+    onDelete,
 }: MovieListProps) {
     return (
         <section className="max-w-7xl mx-auto px-8 py-12">
@@ -135,14 +137,26 @@ export default function MovieList({
                                     </td>
 
                                     <td className = "px-4">
-                                        {onEdit && (
-                                            <button
-                                            type = "button"
-                                            onClick = {() => onEdit(movie)}
-                                            className = "rounded-lg bg-blue-600 px-4 py-2 text-white cursor-pointer">
-                                                Edit
-                                            </button>
-                                        )}
+                                        <div className = "flex gap-2">
+                                            {onEdit && (
+                                                <button
+                                                type = "button"
+                                                onClick = {() => onEdit(movie)}
+                                                className = "rounded-lg bg-blue-600 px-4 py-2 text-white cursor-pointer">
+                                                    Edit
+                                                </button>
+                                            )}
+
+                                            {onDelete && (
+                                                <button
+                                                type = "button"
+                                                onClick = {() => onDelete(movie.id)}
+                                                className = "rounded-lg bg-red-600 px-4 py-2 text-white cursor-pointer">
+                                                    Delete
+                                                </button>
+                                            )}
+                                        </div>
+                                        
                                     </td>
                                 </tr>
                             ))}

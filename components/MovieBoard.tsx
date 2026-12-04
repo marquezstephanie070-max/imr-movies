@@ -45,7 +45,7 @@ const MovieBoard = () => {
 
     const handleEdit = async (id: number, data: MovieInput) => {
         setEditError("");
-        
+
         const response = await fetch("/api/movies/" + id, {
             method: "PATCH",
             headers: {"Content-Type": "application/json"},
@@ -65,6 +65,16 @@ const MovieBoard = () => {
     const handleCancel = () => {
         setSelectedMovie(null);
         setEditError("");
+    };
+
+    const handleDelete = async (id: number) => {
+        const response = await fetch("/api/movies/" + id, {
+            method: "DELETE"
+        });
+
+        if (response.ok) {
+            setMovies(movies.filter((movie) => movie.id !== id));
+        }
     };
 
     return (
@@ -87,6 +97,7 @@ const MovieBoard = () => {
             loading = {loading}
             error = {error}
             onEdit = {handleSelect}
+            onDelete = {handleDelete}
             />
         </div>
     );
