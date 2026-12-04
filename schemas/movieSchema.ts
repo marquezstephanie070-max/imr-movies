@@ -1,3 +1,10 @@
+/**
+ * Name: Adrianne Shean Pacifico
+ * Date: December 4, 2026
+ * Description
+ * movieSchema provides a zod schema and input
+ */
+
 import {z} from "zod";
 
 export const movieSchema = z.object({

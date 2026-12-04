@@ -1,10 +1,22 @@
+/**
+ * Name: Adrianne Shean Pacifico
+ * Date: December 4, 2026
+ * Description
+ * [id]/route.ts implements PATCH and delete methods
+ * it receives a movie ID
+ * PATCH validates and updates the movie details
+ * DELETE deletes a movie
+ */
+
 import {supabaseAs} from "@/lib/supabase";
 import {movieSchema} from "@/schemas/movieSchema";
 
+// movie id parameter
 interface RouteProps {
     params: Promise<{id: string}>;
 }
 
+//edit a movie
 export const PATCH = async (request: Request, {params}: RouteProps) => {
     const authHeader = request.headers.get("Authorization");
 
@@ -15,8 +27,10 @@ export const PATCH = async (request: Request, {params}: RouteProps) => {
         );
     }
 
+    // get movie id
     const {id} = await params;
 
+    //validate movie details
     const body = await request.json();
     const result = movieSchema.safeParse(body);
 
@@ -27,6 +41,7 @@ export const PATCH = async (request: Request, {params}: RouteProps) => {
         );
     }
 
+    // update movie
     const {data, error} = await supabaseAs(authHeader)
     .from("movies")
     .update({
@@ -44,6 +59,7 @@ export const PATCH = async (request: Request, {params}: RouteProps) => {
         );
     }
 
+    // check update results
     if (data.length === 0) {
         return Response.json(
             {error: "No movies with that id."},
@@ -54,7 +70,9 @@ export const PATCH = async (request: Request, {params}: RouteProps) => {
     return Response.json(data[0]);
 };
 
+// delete a movie
 export const DELETE = async (request: Request, {params}: RouteProps) => {
+    // check authorization header
     const authHeader = request.headers.get("Authorization");
 
     if (!authHeader) {
@@ -64,8 +82,10 @@ export const DELETE = async (request: Request, {params}: RouteProps) => {
         );
     }
 
+    // get movie id
     const {id} = await params;
 
+    // remove movie
     const {data, error} = await supabaseAs(authHeader)
     .from("movies")
     .delete()
@@ -79,6 +99,7 @@ export const DELETE = async (request: Request, {params}: RouteProps) => {
         );
     }
 
+    // check delete result
     if (data.length === 0) {
         return Response.json(
             {error: "No movie with that id."},
