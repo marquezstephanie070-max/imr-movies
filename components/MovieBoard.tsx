@@ -14,7 +14,11 @@ const MovieBoard = () => {
     const [error, setError] = useState<string | null>(null);
     const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
     const [editError, setEditError] = useState("");
+
     const {session} = useContext(AuthContext);
+
+    const myId = session ? session.user.id : "";
+    const isAdmin = myId === "96764ce1-4e22-443e-9d95-72cb3ed5d6ca";
 
     useEffect(() => {
         const loadMovies = async () => {
@@ -95,25 +99,26 @@ const MovieBoard = () => {
 
     return (
         <div>
-            {selectedMovie ? (
-                <EditMovieForm
-                key = {selectedMovie.id}
-                movie = {selectedMovie}
-                onEdit = {handleEdit}
-                onCancel = {handleCancel}/>
-            ) : (
-                <MovieForm onAdded = {handleAdded}/>
+            {isAdmin && (
+                selectedMovie ? (
+                    <EditMovieForm
+                    key = {selectedMovie.id}
+                    movie = {selectedMovie}
+                    onEdit = {handleEdit}
+                    onCancel = {handleCancel}/>
+                ) : (<MovieForm onAdded = {handleAdded}/>)
             )}
             
-            {editError &&  (
+            
+            {isAdmin && editError &&  (
                 <p className = "text-sm text-rose-600 text-center">{editError}</p>
             )}
             <MovieList
             movies = {movies}
             loading = {loading}
             error = {error}
-            onEdit = {handleSelect}
-            onDelete = {handleDelete}
+            onEdit = {isAdmin? handleSelect : undefined}
+            onDelete = {isAdmin? handleDelete : undefined}
             />
         </div>
     );
