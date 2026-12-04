@@ -1,6 +1,7 @@
 "use client"
 
-import {useState, useEffect} from "react";
+import {useState, useEffect, useContext} from "react";
+import {AuthContext} from "@/components/AuthProvider";
 import {Movie} from "@/data/movies";
 import {MovieInput} from "@/schemas/movieSchema";
 import MovieList from "@/components/movielist";
@@ -13,6 +14,7 @@ const MovieBoard = () => {
     const [error, setError] = useState<string | null>(null);
     const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
     const [editError, setEditError] = useState("");
+    const {session} = useContext(AuthContext);
 
     useEffect(() => {
         const loadMovies = async () => {
@@ -46,9 +48,13 @@ const MovieBoard = () => {
     const handleEdit = async (id: number, data: MovieInput) => {
         setEditError("");
 
+        if (!session) {
+            return;
+        }
+
         const response = await fetch("/api/movies/" + id, {
             method: "PATCH",
-            headers: {"Content-Type": "application/json"},
+            headers: {"Content-Type": "application/json", Authorization: "Bearer " + session.access_token},
             body: JSON.stringify(data),
         });
 
@@ -58,7 +64,8 @@ const MovieBoard = () => {
             setMovies(movies.map((movie) => movie.id === id ? updated : movie));
             setSelectedMovie(null);
         } else {
-            setEditError("The server refused it (" + response.status + ").")
+            const error = await response.json();
+            setEditError(error.error);
         }
     };
 
@@ -68,12 +75,21 @@ const MovieBoard = () => {
     };
 
     const handleDelete = async (id: number) => {
+        if (!session) {
+            return;
+        }
+
         const response = await fetch("/api/movies/" + id, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: {Authorization: "Bearer " + session.access_token}
         });
 
         if (response.ok) {
             setMovies(movies.filter((movie) => movie.id !== id));
+
+            if (selectedMovie?.id === id) {
+                setSelectedMovie(null);
+            }
         }
     };
 
