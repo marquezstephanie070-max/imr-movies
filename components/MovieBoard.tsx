@@ -2,6 +2,7 @@
 
 import {useState, useEffect} from "react";
 import {Movie} from "@/data/movies";
+import {MovieInput} from "@/schemas/movieSchema";
 import MovieList from "@/components/movielist";
 import MovieForm from "@/components/MovieForm";
 
@@ -33,6 +34,20 @@ const MovieBoard = () => {
     const handleAdded = (movie: Movie) => {
         setMovies([...movies, movie]);
     };
+
+    const handleEdit = async (id: number, data: MovieInput) => {
+        const response = await fetch("/api/movies/" + id, {
+            method: "PATCH",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data),
+        });
+
+        if (response.ok) {
+            const updated: Movie = await response.json();
+
+            setMovies(movies.map((movie) => movie.id === id ? updated : movie));
+        }
+    }
 
     return (
         <div>
