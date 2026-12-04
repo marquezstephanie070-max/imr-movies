@@ -10,14 +10,14 @@
  * The output is a complete movie listing webpage.
  */
 
-import MovieList from "@/components/movielist";
+import MovieBoard from "@/components/MovieBoard";
 
 export default function Home() {
     return (
         <div className="flex flex-1 flex-col bg-slate-50">
             {/* Main movie collection */}
             <main className="flex-1">
-                <MovieList />
+                <MovieBoard />  
             </main>
         </div>
     );
