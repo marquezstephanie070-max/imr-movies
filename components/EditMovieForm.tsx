@@ -81,7 +81,7 @@ const EditMovieForm = ({movie, onEdit, onCancel}: EditMovieFormProps) => {
                     </button>
 
                     <button
-                    type = "button"
+                    type = "submit"
                     className = "flex-1 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white cursor-pointer">
                         Save Changes
                     </button>

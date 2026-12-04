@@ -31,7 +31,7 @@ export const PATCH = async (request: Request, {params}: RouteProps) => {
     .from("movies")
     .update({
         title: result.data.title,
-        actors: result.data.title,
+        actors: result.data.actors,
         releaseYear: result.data.releaseYear
     })
     .eq("id", id)
