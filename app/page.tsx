@@ -4,8 +4,8 @@
  * Program: IMR Movie Management System - Home Page
  *
  * This program creates the main page of the IMR website.
- * It uses the MovieList components as input.
- * The components are organized into a single page layout.
+ * It uses the MovieBoard components as input.
+ * The component manages and displays movie information
  * Tailwind CSS controls the spacing, background and positioning.
  * The output is a complete movie listing webpage.
  */
