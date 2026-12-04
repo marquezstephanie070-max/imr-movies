@@ -11,6 +11,7 @@
  */
 
 import Link from "next/link";
+import Logout from "./Logout";
 
 export default function Navbar() {
     return (
@@ -37,12 +38,8 @@ export default function Navbar() {
                         Movies
                     </Link>
 
-                    <Link
-                        href="/login"
-                        className="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg transition"
-                    >
-                        Login
-                    </Link>
+                    
+                    <Logout/>
                 </div>
 
             </div>
