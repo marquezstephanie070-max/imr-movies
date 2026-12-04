@@ -1,4 +1,4 @@
-import {supabase} from "@/lib/supabase";
+import {supabase, supabaseAs} from "@/lib/supabase";
 import {movieSchema} from "@/schemas/movieSchema";
 
 export const GET = async () => {
@@ -12,17 +12,26 @@ export const GET = async () => {
 };
 
 export const POST = async (request: Request) => {
+    const authHeader = request.headers.get("Authorization");
+
+    if (!authHeader) {
+        return Response.json(
+            {error: "Log in first."},
+            {status: 401}
+        );
+    }
+
     const body = await request.json();
     const result = movieSchema.safeParse(body);
 
     if (!result.success) {
         return Response.json(
-            {error: result.error.message},
+            {error: result.error.issues[0].message},
             {status: 400}
         );
     }
 
-    const {data, error} = await supabase.from("movies").insert(result.data).select().single();
+    const {data, error} = await supabaseAs(authHeader).from("movies").insert(result.data).select().single();
 
     if (error) {
         return Response.json({error: error.message}, {status: 500});
