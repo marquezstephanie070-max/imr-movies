@@ -14,10 +14,9 @@
 import {z} from "zod";
 import {useForm, SubmitHandler} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
-import {useState, useContext} from "react";
+import {useState} from "react";
 import {movieSchema} from "@/schemas/movieSchema";
 import {Movie} from "@/data/movies";
-import {AuthContext} from "@/components/AuthProvider";
 
 // form types and props
 type Inputs = z.infer<typeof movieSchema>;
@@ -35,7 +34,6 @@ const MovieForm = ({onAdded}: MovieFormProps) => {
     // form state and session
     const [sent, setSent] = useState<Inputs | null>(null);
     const [serverError, setServerError] = useState("");
-    const {session} = useContext(AuthContext);
 
     // form validation
     const {
@@ -57,13 +55,9 @@ const MovieForm = ({onAdded}: MovieFormProps) => {
         setServerError("")
         setSent(null);
 
-        if (!session) {
-            return;
-        }
-
         const response = await fetch("/api/movies", {
             method: "POST",
-            headers: {"Content-Type": "application/json", Authorization: "Bearer " + session.access_token},
+            headers: {"Content-Type": "application/json"},
             body: JSON.stringify(data)
         });
 

@@ -11,8 +11,7 @@
 
 "use client"
 
-import {useState, useEffect, useContext} from "react";
-import {AuthContext} from "@/components/AuthProvider";
+import {useState, useEffect} from "react";
 import {Movie} from "@/data/movies";
 import {MovieInput} from "@/schemas/movieSchema";
 import MovieList from "@/components/movielist";
@@ -26,13 +25,6 @@ const MovieBoard = () => {
     const [error, setError] = useState<string | null>(null);
     const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
     const [editError, setEditError] = useState("");
-
-    // get user session
-    const {session} = useContext(AuthContext);
-
-    // check administrator access
-    const myId = session ? session.user.id : "";
-    const isAdmin = myId === "96764ce1-4e22-443e-9d95-72cb3ed5d6ca";
 
     // load movies
     useEffect(() => {
@@ -70,13 +62,9 @@ const MovieBoard = () => {
     const handleEdit = async (id: number, data: MovieInput) => {
         setEditError("");
 
-        if (!session) {
-            return;
-        }
-
         const response = await fetch("/api/movies/" + id, {
             method: "PATCH",
-            headers: {"Content-Type": "application/json", Authorization: "Bearer " + session.access_token},
+            headers: {"Content-Type": "application/json"},
             body: JSON.stringify(data),
         });
 
@@ -99,13 +87,9 @@ const MovieBoard = () => {
 
     //delete a movie
     const handleDelete = async (id: number) => {
-        if (!session) {
-            return;
-        }
 
         const response = await fetch("/api/movies/" + id, {
             method: "DELETE",
-            headers: {Authorization: "Bearer " + session.access_token}
         });
 
         if (response.ok) {
@@ -114,24 +98,27 @@ const MovieBoard = () => {
             if (selectedMovie?.id === id) {
                 setSelectedMovie(null);
             }
+        } else {
+            const error = await response.json();
+            setEditError(error.error);
         }
     };
 
     return (
         <div>
             {/* admin forms */}
-            {isAdmin && (
-                selectedMovie ? (
-                    <EditMovieForm
-                    key = {selectedMovie.id}
-                    movie = {selectedMovie}
-                    onEdit = {handleEdit}
-                    onCancel = {handleCancel}/>
-                ) : (<MovieForm onAdded = {handleAdded}/>)
+            {selectedMovie ? (
+                <EditMovieForm
+                key = {selectedMovie.id}
+                movie = {selectedMovie}
+                onEdit = {handleEdit}
+                onCancel = {handleCancel}/>
+            ) : (
+                <MovieForm onAdded = {handleAdded}/>
             )}
             
             {/* edit errors */}
-            {isAdmin && editError &&  (
+            {editError &&  (
                 <p className = "text-sm text-rose-600 text-center">{editError}</p>
             )}
 
@@ -140,8 +127,8 @@ const MovieBoard = () => {
             movies = {movies}
             loading = {loading}
             error = {error}
-            onEdit = {isAdmin? handleSelect : undefined}
-            onDelete = {isAdmin? handleDelete : undefined}
+            onEdit = {handleSelect}
+            onDelete = {handleDelete}
             />
         </div>
     );

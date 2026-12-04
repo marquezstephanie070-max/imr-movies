@@ -8,7 +8,7 @@
  * DELETE deletes a movie
  */
 
-import {supabaseAs} from "@/lib/supabase";
+import {supabase} from "@/lib/supabase";
 import {movieSchema} from "@/schemas/movieSchema";
 
 // movie id parameter
@@ -18,15 +18,6 @@ interface RouteProps {
 
 //edit a movie
 export const PATCH = async (request: Request, {params}: RouteProps) => {
-    const authHeader = request.headers.get("Authorization");
-
-    if (!authHeader) {
-        return Response.json(
-            {error: "Log in first."},
-            {status: 401}
-        );
-    }
-
     // get movie id
     const {id} = await params;
 
@@ -42,7 +33,7 @@ export const PATCH = async (request: Request, {params}: RouteProps) => {
     }
 
     // update movie
-    const {data, error} = await supabaseAs(authHeader)
+    const {data, error} = await supabase
     .from("movies")
     .update({
         title: result.data.title,
@@ -72,21 +63,11 @@ export const PATCH = async (request: Request, {params}: RouteProps) => {
 
 // delete a movie
 export const DELETE = async (request: Request, {params}: RouteProps) => {
-    // check authorization header
-    const authHeader = request.headers.get("Authorization");
-
-    if (!authHeader) {
-        return Response.json(
-            {error: "Log in first."},
-            {status: 401}
-        );
-    }
-
     // get movie id
     const {id} = await params;
 
     // remove movie
-    const {data, error} = await supabaseAs(authHeader)
+    const {data, error} = await supabase
     .from("movies")
     .delete()
     .eq("id", id)
