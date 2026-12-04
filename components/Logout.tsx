@@ -28,13 +28,13 @@ const Logout = () => {
   // Changes the button based on whether or not a session is active
   if (session) {
     return (
-      <button onClick={handleLogout} className="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg transition">
+      <button onClick={handleLogout} className="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg transition cursor-pointer">
         Logout
       </button>
     )
   }
   return (
-    <Link href="/login" className="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg transition">
+    <Link href="/login" className="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg transition cursor-pointer">
       Login
     </Link>
   )
