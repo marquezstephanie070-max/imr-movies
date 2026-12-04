@@ -1,4 +1,4 @@
-import {supabase} from "@/lib/supabase";
+import {supabaseAs} from "@/lib/supabase";
 import {movieSchema} from "@/schemas/movieSchema";
 
 interface RouteProps {
@@ -6,6 +6,15 @@ interface RouteProps {
 }
 
 export const PATCH = async (request: Request, {params}: RouteProps) => {
+    const authHeader = request.headers.get("Authorization");
+
+    if (!authHeader) {
+        return Response.json(
+            {error: "Log in first."},
+            {status: 401}
+        );
+    }
+
     const {id} = await params;
 
     const body = await request.json();
@@ -18,7 +27,7 @@ export const PATCH = async (request: Request, {params}: RouteProps) => {
         );
     }
 
-    const {data, error} = await supabase
+    const {data, error} = await supabaseAs(authHeader)
     .from("movies")
     .update({
         title: result.data.title,
@@ -46,9 +55,18 @@ export const PATCH = async (request: Request, {params}: RouteProps) => {
 };
 
 export const DELETE = async (request: Request, {params}: RouteProps) => {
+    const authHeader = request.headers.get("Authorization");
+
+    if (!authHeader) {
+        return Response.json(
+            {error: "Log in first."},
+            {status: 401}
+        );
+    }
+
     const {id} = await params;
 
-    const {data, error} = await supabase
+    const {data, error} = await supabaseAs(authHeader)
     .from("movies")
     .delete()
     .eq("id", id)
