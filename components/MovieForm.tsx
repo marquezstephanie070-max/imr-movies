@@ -51,7 +51,8 @@ const MovieForm = ({onAdded}: MovieFormProps) => {
             setSent(data);
             reset();
         } else {
-            setServerError("The server refused it (" + response.status +").");
+            const error = await response.json();
+            setServerError(error.error);
         }
     };
 

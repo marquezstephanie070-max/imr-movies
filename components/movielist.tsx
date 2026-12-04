@@ -23,6 +23,7 @@ type MovieListProps = {
     movies?: Movie[];
     loading?: boolean;
     error?: string | null;
+    onEdit?: (movie: Movie) => void;
 };
 
 // Temporary movie records
@@ -57,6 +58,7 @@ export default function MovieList({
     movies = sampleMovies,
     loading = false,
     error = null,
+    onEdit,
 }: MovieListProps) {
     return (
         <section className="max-w-7xl mx-auto px-8 py-12">
@@ -110,6 +112,7 @@ export default function MovieList({
                                 <th className="p-4">Movie Title</th>
                                 <th className="p-4">Actors</th>
                                 <th className="p-4">Release Year</th>
+                                <th className = "px-4 py-3 text-left">Actions</th>
                             </tr>
                         </thead>
 
@@ -129,6 +132,17 @@ export default function MovieList({
 
                                     <td className="p-4">
                                         {movie.releaseYear}
+                                    </td>
+
+                                    <td className = "px-4">
+                                        {onEdit && (
+                                            <button
+                                            type = "button"
+                                            onClick = {() => onEdit(movie)}
+                                            className = "rounded-lg bg-blue-600 px-4 py-2 text-white cursor-pointer">
+                                                Edit
+                                            </button>
+                                        )}
                                     </td>
                                 </tr>
                             ))}

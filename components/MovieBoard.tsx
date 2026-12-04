@@ -5,11 +5,14 @@ import {Movie} from "@/data/movies";
 import {MovieInput} from "@/schemas/movieSchema";
 import MovieList from "@/components/movielist";
 import MovieForm from "@/components/MovieForm";
+import EditMovieForm from "@/components/EditMovieForm";
 
 const MovieBoard = () => {
     const [movies, setMovies] = useState<Movie[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
+    const [editError, setEditError] = useState("");
 
     useEffect(() => {
         const loadMovies = async () => {
@@ -35,7 +38,14 @@ const MovieBoard = () => {
         setMovies([...movies, movie]);
     };
 
+    const handleSelect = (movie: Movie) => {
+        setSelectedMovie(movie);
+        setEditError("");
+    };
+
     const handleEdit = async (id: number, data: MovieInput) => {
+        setEditError("");
+        
         const response = await fetch("/api/movies/" + id, {
             method: "PATCH",
             headers: {"Content-Type": "application/json"},
@@ -46,16 +56,38 @@ const MovieBoard = () => {
             const updated: Movie = await response.json();
 
             setMovies(movies.map((movie) => movie.id === id ? updated : movie));
+            setSelectedMovie(null);
+        } else {
+            setEditError("The server refused it (" + response.status + ").")
         }
-    }
+    };
+
+    const handleCancel = () => {
+        setSelectedMovie(null);
+        setEditError("");
+    };
 
     return (
         <div>
-            <MovieForm onAdded = {handleAdded}/>
+            {selectedMovie ? (
+                <EditMovieForm
+                key = {selectedMovie.id}
+                movie = {selectedMovie}
+                onEdit = {handleEdit}
+                onCancel = {handleCancel}/>
+            ) : (
+                <MovieForm onAdded = {handleAdded}/>
+            )}
+            
+            {editError &&  (
+                <p className = "text-sm text-rose-600 text-center">{editError}</p>
+            )}
             <MovieList
             movies = {movies}
             loading = {loading}
-            error = {error}/>
+            error = {error}
+            onEdit = {handleSelect}
+            />
         </div>
     );
 };
