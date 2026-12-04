@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {z} from "zod";
 import {useForm, SubmitHandler} from "react-hook-form";
@@ -47,7 +47,7 @@ const MovieForm = ({onAdded}: MovieFormProps) => {
 
         const response = await fetch("/api/movies", {
             method: "POST",
-            headers: {"Content-Type": "application/json", Authorization: "Bearer" + session.access_token},
+            headers: {"Content-Type": "application/json", Authorization: "Bearer " + session.access_token},
             body: JSON.stringify(data)
         });
 
