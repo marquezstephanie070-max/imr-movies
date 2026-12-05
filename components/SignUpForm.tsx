@@ -85,7 +85,7 @@ const SignUpForm = () => {
         {error && <p className={errorClass}>{error}</p>}
         {notice && <p>{notice}</p>}
         {/* Disabled sign up button to prevent multiple entries */}
-        <button type="submit" className="w-full rounded-lg bg-red-600 px-4 py-2 font-semibold text-white" disabled={isSubmitting}>
+        <button type="submit" className="w-full rounded-lg bg-red-600 hover:bg-red-700 px-4 py-2 font-semibold text-white transition cursor-pointer" disabled={isSubmitting}>
           Sign Up
         </button>
       </div>

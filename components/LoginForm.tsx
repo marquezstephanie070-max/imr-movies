@@ -77,7 +77,7 @@ const LoginForm = () => {
         </div>
         {error && <p className={errorClass}>{error}</p>}
         {/* Submit button on the form that disables more entries while it's submitting*/}
-        <button type="submit" className="w-full rounded-lg bg-red-600 px-4 py-2 font-semibold text-white" disabled={isSubmitting}>
+        <button type="submit" className="w-full rounded-lg bg-red-600 hover:bg-red-700 px-4 py-2 font-semibold text-white transition cursor-pointer" disabled={isSubmitting}>
           Log In
         </button>
       </div>
