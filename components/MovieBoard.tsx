@@ -11,7 +11,8 @@
 
 "use client"
 
-import {useState, useEffect} from "react";
+import {useState, useEffect, useContext} from "react";
+import {AuthContext} from "@/components/AuthProvider";
 import {Movie} from "@/data/movies";
 import {MovieInput} from "@/schemas/movieSchema";
 import MovieList from "@/components/movielist";
@@ -26,6 +27,7 @@ const MovieBoard = () => {
     const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
     const [editError, setEditError] = useState("");
 
+    const {session} = useContext(AuthContext);
     // load movies
     useEffect(() => {
         const loadMovies = async () => {
@@ -62,9 +64,13 @@ const MovieBoard = () => {
     const handleEdit = async (id: number, data: MovieInput) => {
         setEditError("");
 
+        if (!session) {
+            return;
+        }
+
         const response = await fetch("/api/movies/" + id, {
             method: "PATCH",
-            headers: {"Content-Type": "application/json"},
+            headers: {"Content-Type": "application/json", Authorization: "Bearer " + session.access_token},
             body: JSON.stringify(data),
         });
 
@@ -87,9 +93,13 @@ const MovieBoard = () => {
 
     //delete a movie
     const handleDelete = async (id: number) => {
+        if (!session) {
+            return;
+        }
 
         const response = await fetch("/api/movies/" + id, {
             method: "DELETE",
+            headers: {Authorization: "Bearer " + session.access_token}
         });
 
         if (response.ok) {
@@ -107,18 +117,18 @@ const MovieBoard = () => {
     return (
         <div>
             {/* admin forms */}
-            {selectedMovie ? (
-                <EditMovieForm
-                key = {selectedMovie.id}
-                movie = {selectedMovie}
-                onEdit = {handleEdit}
-                onCancel = {handleCancel}/>
-            ) : (
-                <MovieForm onAdded = {handleAdded}/>
+            {session && (
+                selectedMovie ? (
+                    <EditMovieForm
+                    key = {selectedMovie.id}
+                    movie = {selectedMovie}
+                    onEdit = {handleEdit}
+                    onCancel = {handleCancel}/>
+                ) : (<MovieForm onAdded = {handleAdded}/>)
             )}
             
             {/* edit errors */}
-            {editError &&  (
+            {session && editError &&  (
                 <p className = "text-sm text-rose-600 text-center">{editError}</p>
             )}
 
@@ -127,8 +137,8 @@ const MovieBoard = () => {
             movies = {movies}
             loading = {loading}
             error = {error}
-            onEdit = {handleSelect}
-            onDelete = {handleDelete}
+            onEdit = {session? handleSelect : undefined}
+            onDelete = {session? handleDelete : undefined}
             />
         </div>
     );
